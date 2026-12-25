@@ -1,0 +1,1928 @@
+<!DOCTYPE html>
+<html lang="fr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sérénité — Suivi doux</title>
+
+    <!-- Métadonnées Mobile / PWA -->
+    <meta name="theme-color" content="#020617">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Sérénité">
+    <meta name="mobile-web-app-capable" content="yes">
+
+    <!-- Manifeste PWA intégré en data-URI pour installation écran d'accueil -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22S%C3%A9r%C3%A9nit%C3%A9%22%2C%22short_name%22%3A%22S%C3%A9r%C3%A9nit%C3%A9%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23020617%22%2C%22theme_color%22%3A%22%23020617%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%200%20100%20100%27%253E%253Crect%2520width%3D%27100%27%2520height%3D%27100%27%2520rx%3D%2724%27%2520fill%3D%27%25230f172a%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2726%27%2520fill%3D%27none%27%2520stroke%3D%27%252310b981%27%2520stroke-width%3D%278%27%2F%253E%253Ccircle%2520cx%3D%2750%27%2520cy%3D%2750%27%2520r%3D%2710%27%2520fill%3D%27%2523f59e0b%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+
+    <!-- Icône SVG intégrée (sans fichier externe) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%2310b981' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23f59e0b'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230f172a'/%3E%3Ccircle cx='50' cy='50' r='26' fill='none' stroke='%2310b981' stroke-width='8'/%3E%3Ccircle cx='50' cy='50' r='10' fill='%23f59e0b'/%3E%3C/svg%3E">
+
+    <!-- Tailwind CSS (si connexion dispo, sinon le style intégré prend le relais) -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script>
+        if (window.tailwind) tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] },
+                    colors: {
+                        night: { 950: '#020617', 900: '#0f172a', 850: '#131c31' },
+                        goldSoft: { 400: '#fbbf24', 500: '#f59e0b' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Fallback complet pour fonctionner hors ligne même sans Tailwind CDN */
+        :root { color-scheme: dark; }
+        * { box-sizing: border-box; }
+        .hidden { display: none !important; }
+        body {
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+            background-color: #020617;
+            color: #e2e8f0;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+        }
+        i[class*="ph"] { font-style: normal; display: inline-block; line-height: 1; }
+        .ph-trash::before { content: "🗑"; }
+        .ph-pencil-simple::before { content: "✎"; }
+        .ph-plus::before { content: "+"; }
+        .ph-check::before { content: "✓"; }
+        .ph-drop::before { content: "💧"; }
+        .ph-hands-praying::before { content: "🤲"; }
+        .ph-sun-horizon::before { content: "🌅"; }
+        .ph-sun::before { content: "☀️"; }
+        .ph-moon::before { content: "🌙"; }
+        .ph-clock::before { content: "🕒"; }
+        .ph-timer::before { content: "⏱"; }
+        .ph-sparkle::before { content: "✨"; }
+        .ph-volleyball::before { content: "🤾"; }
+        .ph-notebook::before { content: "📓"; }
+        .ph-book-open::before { content: "📖"; }
+        .ph-translate::before { content: "ع"; font-weight: 700; }
+        .ph-target::before { content: "◎"; }
+        .ph-wallet::before { content: "👛"; }
+        .ph-chart-line-up::before { content: "📈"; }
+        .ph-clock-counter-clockwise::before { content: "↺"; }
+        .ph-trophy::before { content: "🏆"; }
+        .ph-folder::before { content: "📁"; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        input[type="range"] { accent-color: #10b981; }
+        /* Fallback minimal de mise en forme si Tailwind CDN est bloqué hors ligne */
+        header, main, nav { display: block; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        .offline-card {
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 1rem;
+            padding: 1.25rem;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+
+    <!-- EN-TÊTE -->
+    <header class="sticky top-0 z-30 bg-night-950/85 backdrop-blur-md border-b border-slate-800/80">
+        <div class="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+            <div>
+                <h1 class="text-lg font-bold text-slate-100 flex items-center gap-2 tracking-tight">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block shadow-[0_0_10px_#10b981]"></span>
+                    Sérénité
+                </h1>
+                <p id="header-date" class="text-[11px] text-slate-400 capitalize mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="text-[11px] text-emerald-400/90 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full font-medium">
+                    Hors ligne prêt
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="max-w-2xl mx-auto px-4 py-5 space-y-5">
+
+        <!-- ONGLET 1 : PRIÈRES -->
+        <section id="panel-prayers" class="space-y-4">
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-hands-praying text-emerald-400"></i> Les 5 prières du jour
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Sans culpabilité : chaque prière accomplie compte.</p>
+                    </div>
+                    <div id="prayers-counter-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 shrink-0">0/5</div>
+                </div>
+
+                <!-- Barre de progression -->
+                <div class="w-full h-2 bg-night-950 rounded-full overflow-hidden border border-slate-800/80">
+                    <div id="prayers-progress-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+
+                <div id="prayers-list" class="space-y-2.5"></div>
+
+                <p id="friday-note" class="hidden text-[11px] text-goldSoft-400/90 bg-goldSoft-500/10 border border-goldSoft-500/20 rounded-xl px-3 py-2 flex items-center gap-2">
+                    <i class="ph ph-sparkle"></i>
+                    <span>Bon Jumu'ah ! Cocher <strong>Jumu'a</strong> remplace automatiquement Dhuhr (total toujours sur 5).</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ONGLET 2 : QUOTIDIEN -->
+        <section id="panel-daily" class="hidden space-y-4">
+            <!-- Top 3 du jour -->
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-sparkle text-goldSoft-400"></i> Top 3 du jour
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Juste 3 petites choses concrètes pour aujourd'hui.</p>
+                    </div>
+                    <div id="daily-top3-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-goldSoft-500/10 text-goldSoft-400 border border-goldSoft-500/20 shrink-0">0/3</div>
+                </div>
+
+                <form id="add-top3-form" class="flex gap-2">
+                    <input id="new-top3-input" type="text" placeholder="Ex: Relire un chapitre, sortir 15 min..." class="flex-1 rounded-xl bg-night-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium flex items-center gap-1 transition shrink-0">
+                        <i class="ph ph-plus"></i>
+                    </button>
+                </form>
+
+                <div id="daily-top3-list" class="space-y-2"></div>
+            </div>
+
+            <!-- Sommeil & Hydratation -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-moon text-indigo-400"></i> Sommeil
+                        </h3>
+                        <span id="daily-sleep-hours-val" class="text-xs font-semibold text-indigo-300">0h</span>
+                    </div>
+                    <input id="daily-sleep-slider" type="range" min="0" max="12" step="0.5" value="0" class="w-full" oninput="updateDailySleepHours(this.value)">
+                    <button id="daily-before-midnight-btn" type="button" onclick="toggleBeforeMidnight()" class="w-full py-2.5 px-3 rounded-xl border text-xs font-medium transition flex items-center justify-center gap-2">
+                        <i class="ph ph-clock"></i> Couché avant minuit ?
+                    </button>
+                </div>
+
+                <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-sm font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-drop text-sky-400"></i> Hydratation
+                        </h3>
+                        <span id="daily-water-badge" class="text-xs font-semibold text-sky-400">0/6 verres</span>
+                    </div>
+                    <div id="daily-water-glasses" class="grid grid-cols-6 gap-1.5"></div>
+                    <p class="text-[11px] text-slate-400 text-center">Clique sur un verre pour ajuster.</p>
+                </div>
+            </div>
+
+            <!-- Sport / Handball -->
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                    <div>
+                        <h3 class="text-sm font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-volleyball text-emerald-400"></i> Handball & Sport
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Cap sur le niveau PN & 5 buts/match.</p>
+                    </div>
+                    <button id="daily-hand-btn" type="button" onclick="toggleDailyHandball()" class="px-3.5 py-2 rounded-xl text-xs font-medium border transition shrink-0">
+                        Pas de séance
+                    </button>
+                </div>
+                <div class="flex items-center justify-between gap-3 bg-night-950/60 border border-slate-800 rounded-xl p-3.5">
+                    <span class="text-xs text-slate-300">Buts marqués aujourd'hui (match) :</span>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="adjustDailyGoals(-1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold transition">-</button>
+                        <span id="daily-goals-val" class="text-base font-bold text-goldSoft-400 w-6 text-center">0</span>
+                        <button type="button" onclick="adjustDailyGoals(1)" class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold transition">+</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Décharge mentale du soir -->
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                    <h3 class="text-sm font-semibold text-slate-100 flex items-center gap-2">
+                        <i class="ph ph-notebook text-amber-300"></i> Décharge mentale du soir
+                    </h3>
+                    <span class="text-[10px] text-slate-500">Sauvegarde auto</span>
+                </div>
+                <p class="text-xs text-slate-400">Pose ici en 2 lignes ce qui t'a pesé ou ce qui t'a fait du bien aujourd'hui.</p>
+                <textarea id="daily-journal-input" rows="3" oninput="saveDailyJournal(this.value)" placeholder="Vide un peu ta tête avant de dormir..." class="w-full rounded-xl bg-night-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition resize-y"></textarea>
+            </div>
+        </section>
+
+        <!-- ONGLET 3 : RÉVISIONS / PARTIELS -->
+        <section id="panel-study" class="hidden space-y-4">
+            <!-- Minuteur petit pas -->
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                        <h2 class="text-sm font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-timer text-goldSoft-400"></i> Minuteur « petit pas »
+                        </h2>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Juste un créneau court, sans pression.</p>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="setTimerPreset(15)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-night-950 border border-slate-700 text-slate-300 hover:border-emerald-500 transition">15m</button>
+                        <button type="button" onclick="setTimerPreset(25)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-night-950 border border-slate-700 text-slate-300 hover:border-emerald-500 transition">25m</button>
+                        <button type="button" onclick="setTimerPreset(45)" class="px-2.5 py-1 rounded-lg text-xs font-medium bg-night-950 border border-slate-700 text-slate-300 hover:border-emerald-500 transition">45m</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between gap-4 bg-night-950/60 border border-slate-800 rounded-xl px-4 py-3">
+                    <div id="timer-display" class="text-2xl font-bold tracking-wider text-slate-100 font-mono">25:00</div>
+                    <div class="flex items-center gap-2">
+                        <button id="timer-toggle-btn" type="button" onclick="toggleTimer()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Démarrer</button>
+                        <button type="button" onclick="resetTimer()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-medium transition">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matières -->
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <h2 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-book-open text-emerald-400"></i> Mes révisions
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Progression moyenne : <span id="study-avg-badge" class="text-emerald-400 font-semibold">0%</span></p>
+                    </div>
+                </div>
+
+                <!-- Matières déjà passées (modifiable) -->
+                <div class="flex items-start justify-between gap-2 bg-emerald-500/5 border border-emerald-500/20 rounded-xl px-3.5 py-2.5">
+                    <p class="text-[11px] text-emerald-300/90">
+                        <span class="font-semibold">Déjà passées :</span> <span id="passed-subjects-text"></span>
+                    </p>
+                    <button type="button" onclick="editPassedSubjects()" class="text-emerald-400/80 hover:text-emerald-300 p-0.5 shrink-0" title="Modifier">
+                        <i class="ph ph-pencil-simple text-sm"></i>
+                    </button>
+                </div>
+
+                <div id="subjects-list" class="space-y-3"></div>
+
+                <form id="add-subject-form" class="flex gap-2 pt-2 border-t border-slate-800/80">
+                    <input id="new-subject-input" type="text" placeholder="Ajouter une matière..." class="flex-1 rounded-xl bg-night-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium flex items-center gap-1 transition shrink-0">
+                        <i class="ph ph-plus"></i>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ONGLET 4 : ARABE -->
+        <section id="panel-arabic" class="hidden space-y-4">
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div class="flex items-center justify-between gap-3 flex-wrap">
+                    <div>
+                        <h2 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-translate text-emerald-400"></i> Apprentissage de l'arabe
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">Niveau actuel : <span id="arabic-level-text" class="text-goldSoft-400 font-medium"></span></p>
+                    </div>
+                    <button type="button" onclick="editArabicLevel()" class="px-3 py-1.5 rounded-xl bg-night-950 border border-slate-700 text-xs text-slate-300 hover:border-emerald-500 transition flex items-center gap-1.5">
+                        <i class="ph ph-pencil-simple"></i> Modifier
+                    </button>
+                </div>
+
+                <!-- Séance du jour -->
+                <div class="flex items-center justify-between gap-3 bg-night-950/60 border border-slate-800 rounded-xl p-4">
+                    <div>
+                        <p class="text-sm font-medium text-slate-100">Séance du jour (sur mon appli)</p>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Cette semaine : <span id="arabic-week-count" class="text-emerald-400 font-semibold">0/5 jours</span></p>
+                    </div>
+                    <button id="arabic-today-btn" type="button" onclick="toggleArabicToday()" class="px-4 py-2 rounded-xl text-xs font-semibold border transition shrink-0">
+                        À faire
+                    </button>
+                </div>
+
+                <!-- Progression globale -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-400">Progression estimée</span>
+                        <span id="arabic-progress-val" class="text-emerald-400 font-semibold">0%</span>
+                    </div>
+                    <input id="arabic-progress-slider" type="range" min="0" max="100" value="0" class="w-full" oninput="updateArabicProgress(this.value)">
+                </div>
+
+                <!-- Compteurs Leçons & Minutes -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-night-950/60 border border-slate-800 rounded-xl p-3.5 text-center space-y-2">
+                        <p class="text-[11px] text-slate-400">Leçons terminées</p>
+                        <p id="arabic-lessons-val" class="text-xl font-bold text-slate-100">0</p>
+                        <div class="flex justify-center gap-2">
+                            <button type="button" onclick="adjustArabicLessons(-1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold">-</button>
+                            <button type="button" onclick="adjustArabicLessons(1)" class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">+</button>
+                        </div>
+                    </div>
+                    <div class="bg-night-950/60 border border-slate-800 rounded-xl p-3.5 text-center space-y-2">
+                        <p class="text-[11px] text-slate-400">Minutes cumulées</p>
+                        <p id="arabic-minutes-val" class="text-xl font-bold text-slate-100">0</p>
+                        <div class="flex justify-center gap-2">
+                            <button type="button" onclick="adjustArabicMinutes(-5)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold">-5</button>
+                            <button type="button" onclick="adjustArabicMinutes(10)" class="w-8 h-8 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+10</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes / Vocabulaire -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-medium text-slate-300">Carnet de vocabulaire & notes</label>
+                    <textarea id="arabic-notes-input" rows="4" oninput="saveArabicNotes(this.value)" placeholder="Note ici les mots appris, règles de grammaire, rappels..." class="w-full rounded-xl bg-night-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition resize-y"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- ONGLET 5 : OBJECTIFS -->
+        <section id="panel-goals" class="hidden space-y-4">
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div>
+                    <h2 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+                        <i class="ph ph-target text-emerald-400"></i> Mes objectifs
+                    </h2>
+                    <p class="text-xs text-slate-400 mt-0.5">Tout est modifiable et supprimable à tout moment.</p>
+                </div>
+
+                <!-- Sélecteur Court / Moyen / Long -->
+                <div class="grid grid-cols-3 gap-1.5 bg-night-950 p-1 rounded-xl border border-slate-800">
+                    <button id="horizon-btn-short" type="button" onclick="setGoalHorizon('short')" class="py-2 rounded-lg text-xs font-medium transition">Court terme</button>
+                    <button id="horizon-btn-medium" type="button" onclick="setGoalHorizon('medium')" class="py-2 rounded-lg text-xs font-medium transition">Moyen terme</button>
+                    <button id="horizon-btn-long" type="button" onclick="setGoalHorizon('long')" class="py-2 rounded-lg text-xs font-medium transition">Long terme</button>
+                </div>
+
+                <form id="add-goal-form" class="flex gap-2">
+                    <input id="new-goal-input" type="text" placeholder="Nouvel objectif..." class="flex-1 rounded-xl bg-night-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium flex items-center gap-1 transition shrink-0">
+                        <i class="ph ph-plus"></i>
+                    </button>
+                </form>
+
+                <div id="goals-list" class="space-y-2.5"></div>
+            </div>
+        </section>
+
+        <!-- ONGLET 6 : DÉPENSES -->
+        <section id="panel-expenses" class="hidden space-y-4">
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                        <h2 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-wallet text-emerald-400"></i> Dépenses
+                        </h2>
+                        <p id="expenses-period-label" class="text-[11px] text-slate-400 mt-0.5"></p>
+                    </div>
+                    <div class="flex bg-night-950 p-1 rounded-xl border border-slate-800">
+                        <button id="exp-period-week" type="button" onclick="setExpensesPeriod('week')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition">Semaine</button>
+                        <button id="exp-period-month" type="button" onclick="setExpensesPeriod('month')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition">Mois</button>
+                    </div>
+                </div>
+
+                <!-- Résumé total & budget -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-night-950/60 border border-slate-800 rounded-xl p-3.5">
+                        <p class="text-[11px] text-slate-400">Total période</p>
+                        <p id="expenses-total-val" class="text-xl font-bold text-slate-100 mt-0.5">0.00 €</p>
+                    </div>
+                    <div class="bg-night-950/60 border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-2">
+                        <div>
+                            <p id="expenses-budget-label" class="text-[11px] text-slate-400">Budget mensuel</p>
+                            <p id="expenses-budget-val" class="text-sm font-semibold text-goldSoft-400 mt-0.5">Non défini</p>
+                        </div>
+                        <button type="button" onclick="editMonthlyBudget()" class="text-slate-400 hover:text-emerald-400 p-1.5 transition" title="Modifier le budget">
+                            <i class="ph ph-pencil-simple"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <form id="add-expense-form" class="space-y-2.5 pt-2 border-t border-slate-800/80">
+                    <div class="flex gap-2">
+                        <input id="exp-label-input" type="text" placeholder="Ex: Courses, sandwich..." class="flex-1 rounded-xl bg-night-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                        <input id="exp-amount-input" type="text" inputmode="decimal" placeholder="€" class="w-24 rounded-xl bg-night-950 border border-slate-700/80 px-3 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    </div>
+                    <div class="flex gap-2">
+                        <select id="exp-cat-input" class="flex-1 rounded-xl bg-night-950 border border-slate-700/80 px-3 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-emerald-500 transition">
+                            <option value="Alimentation">Alimentation</option>
+                            <option value="Transport">Transport</option>
+                            <option value="Sorties">Sorties</option>
+                            <option value="Études">Études</option>
+                            <option value="Sport / Hand">Sport / Hand</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium transition shrink-0">
+                            Ajouter
+                        </button>
+                    </div>
+                </form>
+
+                <div id="expenses-list" class="space-y-2 pt-2"></div>
+            </div>
+        </section>
+
+        <!-- ONGLET 7 : RÉCAP -->
+        <section id="panel-recap" class="hidden space-y-4">
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                        <h2 class="text-base font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-chart-line-up text-emerald-400"></i> Récapitulatif
+                        </h2>
+                        <p id="recap-period-label" class="text-[11px] text-slate-400 mt-0.5"></p>
+                    </div>
+                    <div class="flex bg-night-950 p-1 rounded-xl border border-slate-800">
+                        <button id="recap-period-week" type="button" onclick="setRecapPeriod('week')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition">Cette semaine</button>
+                        <button id="recap-period-month" type="button" onclick="setRecapPeriod('month')" class="px-3 py-1.5 rounded-lg text-xs font-medium transition">Ce mois</button>
+                    </div>
+                </div>
+
+                <!-- Cartes KPI -->
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-night-950/60 border border-slate-800 rounded-xl p-3.5">
+                        <p class="text-[11px] text-slate-400">Prières</p>
+                        <p id="recap-prayers-val" class="text-lg font-bold text-emerald-400 mt-0.5">0/0</p>
+                    </div>
+                    <div class="bg-night-950/60 border border-slate-800 rounded-xl p-3.5">
+                        <p class="text-[11px] text-slate-400">Révisions (moy.)</p>
+                        <p id="recap-study-val" class="text-lg font-bold text-sky-400 mt-0.5">0%</p>
+                    </div>
+                    <div class="bg-night-950/60 border border-slate-800 rounded-xl p-3.5">
+                        <p class="text-[11px] text-slate-400">Objectifs (court terme)</p>
+                        <p id="recap-goals-val" class="text-lg font-bold text-goldSoft-400 mt-0.5">0/0</p>
+                    </div>
+                    <div class="bg-night-950/60 border border-slate-800 rounded-xl p-3.5">
+                        <p class="text-[11px] text-slate-400">Dépenses</p>
+                        <p id="recap-expenses-val" class="text-lg font-bold text-slate-100 mt-0.5">0.00 €</p>
+                    </div>
+                </div>
+
+                <!-- Lumière du jour / Sortie -->
+                <div class="flex items-center justify-between gap-3 bg-night-950/60 border border-slate-800 rounded-xl p-3.5">
+                    <div>
+                        <p class="text-xs font-medium text-slate-200 flex items-center gap-1.5">
+                            <i class="ph ph-sun text-amber-400"></i> Lumière du jour / Sortie
+                        </p>
+                        <p id="recap-sunlight-count" class="text-[11px] text-slate-400 mt-0.5">0/0 jour sur la période</p>
+                    </div>
+                    <button id="recap-sunlight-btn" type="button" onclick="toggleSunlightToday()" class="px-3.5 py-2 rounded-xl text-xs font-medium border transition shrink-0">
+                        Pas encore
+                    </button>
+                </div>
+
+                <!-- Check-in d'énergie / humeur -->
+                <div class="space-y-2">
+                    <p class="text-xs font-medium text-slate-300">Mon énergie aujourd'hui</p>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button id="mood-btn-bas" type="button" onclick="setTodayMood('bas')" class="py-2.5 rounded-xl border text-xs font-medium transition">Batterie basse</button>
+                        <button id="mood-btn-moyen" type="button" onclick="setTodayMood('moyen')" class="py-2.5 rounded-xl border text-xs font-medium transition">Moyen / OK</button>
+                        <button id="mood-btn-bon" type="button" onclick="setTodayMood('bon')" class="py-2.5 rounded-xl border text-xs font-medium transition">Plutôt bien</button>
+                    </div>
+                </div>
+
+                <!-- 1 victoire du jour -->
+                <div class="space-y-1.5">
+                    <label class="text-xs font-medium text-slate-300 flex items-center gap-1.5">
+                        <i class="ph ph-trophy text-goldSoft-400"></i> 1 victoire du jour (même minuscule)
+                    </label>
+                    <input id="daily-win-input" type="text" oninput="saveDailyWin(this.value)" placeholder="Ex: Je suis sorti marcher, j'ai lu 2 pages..." class="w-full rounded-xl bg-night-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                </div>
+            </div>
+
+            <!-- COURBES DE TENDANCES (Sommeil, Eau, Prières) -->
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <div>
+                        <h3 class="text-sm font-semibold text-slate-100 flex items-center gap-2">
+                            <i class="ph ph-chart-line-up text-emerald-400"></i> Tendances récentes
+                        </h3>
+                        <p class="text-[11px] text-slate-400 mt-0.5">Visualise ton sommeil, ton eau et tes prières sans ouvrir les jours un par un.</p>
+                    </div>
+                    <div class="flex bg-night-950 p-1 rounded-xl border border-slate-800">
+                        <button id="trend-range-14" type="button" onclick="setTrendDays(14)" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition">14j</button>
+                        <button id="trend-range-28" type="button" onclick="setTrendDays(28)" class="px-2.5 py-1 rounded-lg text-[11px] font-medium transition">28j</button>
+                    </div>
+                </div>
+                <div id="recap-trends-container" class="space-y-4"></div>
+            </div>
+        </section>
+
+        <!-- HISTORIQUE & SAUVEGARDE -->
+        <section id="panel-history" class="hidden space-y-4">
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-3">
+                <h2 class="text-base font-semibold text-slate-100">Sauvegarde</h2>
+                <p class="text-xs text-slate-400">Tes données restent dans ce navigateur. Exporte un fichier de temps en temps et garde-le ailleurs (cloud, e-mail). Il contient ton journal et tes dépenses en clair.</p>
+                <p id="backup-status" class="text-xs text-goldSoft-400"></p>
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="exportData()" class="px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-700 bg-night-950 text-slate-200 hover:border-emerald-500">Exporter mes données</button>
+                    <button type="button" onclick="document.getElementById('import-file').click()" class="px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-700 bg-night-950 text-slate-200 hover:border-emerald-500">Importer une sauvegarde</button>
+                    <button id="undo-import-btn" type="button" onclick="undoImport()" class="hidden px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-700 bg-night-950 text-slate-200 hover:border-emerald-500">Annuler le dernier import</button>
+                </div>
+                <input id="import-file" type="file" accept=".json,application/json" class="hidden" onchange="importData(this)">
+            </div>
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-3">
+                <h2 class="text-base font-semibold text-slate-100">Historique</h2>
+                <label class="block text-xs text-slate-400">Modifier un autre jour
+                    <input type="date" onchange="openPastDay(this)" class="ml-2 rounded-lg bg-night-950 border border-slate-700 px-2 py-1.5 text-slate-200">
+                </label>
+                <div id="history-list" class="space-y-2.5"></div>
+                <button id="history-more" type="button" onclick="historyLimit += 30; renderHistory()" class="hidden w-full px-3.5 py-2 rounded-xl text-xs font-medium border border-slate-700 bg-night-950 text-slate-200 hover:border-emerald-500">Voir plus</button>
+            </div>
+        </section>
+
+        <!-- ONGLET PERSONNALISÉ -->
+        <section id="panel-custom" class="hidden space-y-4">
+            <div class="offline-card rounded-2xl bg-night-900/90 border border-slate-800 p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                    <h2 id="custom-tab-title" class="text-base font-semibold text-slate-100"></h2>
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="renameActiveCustomTab()" class="px-2.5 py-1.5 rounded-lg bg-night-950 border border-slate-700 text-xs text-slate-300 hover:border-emerald-500 transition flex items-center gap-1">
+                            <i class="ph ph-pencil-simple"></i> Renommer
+                        </button>
+                        <button type="button" onclick="deleteActiveCustomTab()" class="px-2.5 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-rose-400 hover:bg-rose-500/20 transition flex items-center gap-1">
+                            <i class="ph ph-trash"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <form id="add-custom-item-form" class="flex gap-2">
+                    <input id="new-custom-item-input" type="text" placeholder="Ajouter un élément..." class="flex-1 rounded-xl bg-night-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium flex items-center gap-1 transition shrink-0">
+                        <i class="ph ph-plus"></i>
+                    </button>
+                </form>
+
+                <div id="custom-items-list" class="space-y-2"></div>
+
+                <div class="space-y-1.5 pt-2 border-t border-slate-800/80">
+                    <label class="text-xs font-medium text-slate-300">Notes libres</label>
+                    <textarea id="custom-tab-notes" rows="4" oninput="saveCustomTabNotes(this.value)" placeholder="Écris ici tes notes pour cet onglet..." class="w-full rounded-xl bg-night-950 border border-slate-700/80 px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition resize-y"></textarea>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BARRE DE NAVIGATION INFÉRIEURE -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-night-950/95 backdrop-blur-md border-t border-slate-800/90" style="padding-bottom: env(safe-area-inset-bottom);">
+        <div id="nav-tabs-container" class="max-w-2xl mx-auto px-2 py-2 flex items-center gap-1 overflow-x-auto no-scrollbar"></div>
+    </nav>
+
+    <script>
+        const STORAGE_KEY = 'serenite_app_state_v4';
+
+        const defaultState = {
+            activeTab: 'prayers',
+            goalHorizon: 'long',
+            expensesPeriod: 'week',
+            recapPeriod: 'week',
+            trendDays: 14,
+            passedSubjectsText: 'Marketing Management, Négociation',
+            monthlyBudget: 200,
+            prayersHistory: {},
+            moodHistory: {},
+            sunlightHistory: {},
+            dailyWins: {},
+            dailyLogs: {},
+            arabic: {
+                level: 'Débutant',
+                progress: 0,
+                lessons: 0,
+                minutes: 0,
+                notes: '',
+                history: {}
+            },
+            subjects: [
+                { id: 's1', name: 'Asset Pricing and Corporate Finance I', progress: 0, notes: '' },
+                { id: 's2', name: 'Statistics', progress: 0, notes: '' },
+                { id: 's3', name: 'Fundamentals of Strategy', progress: 0, notes: '' },
+                { id: 's4', name: 'Droit des sociétés', progress: 0, notes: '' },
+                { id: 's5', name: 'Business and Society', progress: 0, notes: '' }
+            ],
+            goals: {
+                short: [
+                    { id: 'gs1', text: 'Lire 1 page de coran par jour', done: false },
+                    { id: 'gs2', text: 'Faire au moins 1/5 prières par jour pendant 1 semaine', done: false },
+                    { id: 'gs3', text: "Commencer à apprendre l’arabe", done: false }
+                ],
+                medium: [
+                    { id: 'gm1', text: 'Commencer la course à pied', done: false }
+                ],
+                long: [
+                    { id: 'gl1', text: 'Acheter une bmw', done: false },
+                    { id: 'gl2', text: "Apprendre l'arabe", done: false },
+                    { id: 'gl3', text: 'Avoir un niveau PN au handball', done: false },
+                    { id: 'gl4', text: 'Avoir une moyenne de but de 5 par match au handball', done: false }
+                ]
+            },
+            expenses: [
+                { id: 'exp_init_1', label: 'Courses raclette miff', amount: 10.12, category: 'Autre', date: '2026-12-25' }
+            ],
+            customTabs: []
+        };
+
+        let state = loadState();
+        let activeCustomTabId = null;
+
+        // Timer
+        let timerSeconds = 25 * 60;
+        let timerInitialSeconds = 25 * 60;
+        let timerInterval = null;
+        let timerEndsAt = 0;
+        let audioCtx = null;
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(defaultState));
+                const parsed = JSON.parse(raw);
+                return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed);
+            } catch (e) {
+                try { localStorage.setItem(STORAGE_KEY + '_illisible', localStorage.getItem(STORAGE_KEY)); } catch (x) {}
+                return JSON.parse(JSON.stringify(defaultState));
+            }
+        }
+
+        let saveWarned = false;
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                if (!saveWarned) alert("Attention : l'enregistrement a échoué (stockage plein ou bloqué).");
+                saveWarned = true;
+            }
+        }
+
+        const AMOUNT_HELP = 'Montant non reconnu. Écris un nombre positif, par exemple 12,50.';
+        function parseAmount(value) {
+            const t = String(value).replace(/[\s€]/g, '').replace(',', '.');
+            return /^(\d+(\.\d{0,2})?|\.\d{1,2})$/.test(t) ? Number(t) : null;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function getDateKey(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        function getTodayKey() {
+            return getDateKey(new Date());
+        }
+
+        function formatShortDate(dateObj) {
+            const d = String(dateObj.getDate()).padStart(2, '0');
+            const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+            return `${d}/${m}`;
+        }
+
+        function getLastNDaysKeys(n) {
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            const keys = [];
+            for (let i = n - 1; i >= 0; i--) {
+                const d = new Date(today);
+                d.setDate(today.getDate() - i);
+                keys.push({ key: getDateKey(d), label: formatShortDate(d) });
+            }
+            return keys;
+        }
+
+        // Cycle normal : semaine commence lundi, mois commence le 01
+        function getPeriodDateKeys(period) {
+            const now = new Date();
+            const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            let start;
+            if (period === 'week') {
+                const day = today.getDay(); // 0=dim, 1=lun...
+                const diffToMonday = day === 0 ? 6 : day - 1;
+                start = new Date(today);
+                start.setDate(today.getDate() - diffToMonday);
+            } else {
+                start = new Date(today.getFullYear(), today.getMonth(), 1);
+            }
+            const keys = [];
+            const cursor = new Date(start);
+            while (cursor <= today) {
+                keys.push(getDateKey(cursor));
+                cursor.setDate(cursor.getDate() + 1);
+            }
+            const label = period === 'week'
+                ? `Lun. ${formatShortDate(start)} → ${formatShortDate(today)}`
+                : `01/${String(today.getMonth() + 1).padStart(2, '0')} → ${formatShortDate(today)}`;
+            return { keys, label, start, today };
+        }
+
+        function ensureTodayRecords() {
+            const today = getTodayKey();
+            if (!state.prayersHistory) state.prayersHistory = {};
+            if (!state.prayersHistory[today]) {
+                state.prayersHistory[today] = { Fajr: false, Dhuhr: false, Jumua: false, Asr: false, Maghrib: false, Isha: false };
+            } else if (typeof state.prayersHistory[today].Jumua === 'undefined') {
+                state.prayersHistory[today].Jumua = false;
+            }
+            if (!state.dailyLogs) state.dailyLogs = {};
+            if (!state.dailyLogs[today]) {
+                state.dailyLogs[today] = {
+                    top3: [], sleepHours: 0, beforeMidnight: false, water: 0, handball: false, goalsScored: 0, journal: ''
+                };
+            }
+            if (!state.arabic) {
+                state.arabic = { level: 'Débutant', progress: 0, lessons: 0, minutes: 0, notes: '', history: {} };
+            }
+            if (!state.arabic.history) state.arabic.history = {};
+        }
+
+        function countPrayersForDay(rec) {
+            if (!rec) return 0;
+            const dhuhrOrJumua = (rec.Dhuhr || rec.Jumua) ? 1 : 0;
+            return (rec.Fajr ? 1 : 0) + dhuhrOrJumua + (rec.Asr ? 1 : 0) + (rec.Maghrib ? 1 : 0) + (rec.Isha ? 1 : 0);
+        }
+
+        function renderHeaderDate() {
+            const opts = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+            document.getElementById('header-date').textContent = new Date().toLocaleDateString('fr-FR', opts);
+        }
+
+        // --- NAVIGATION ---
+        function renderNav() {
+            const container = document.getElementById('nav-tabs-container');
+            container.innerHTML = '';
+
+            const coreTabs = [
+                { id: 'prayers', label: 'Prières', icon: 'ph-hands-praying' },
+                { id: 'daily', label: 'Quotidien', icon: 'ph-sun-horizon' },
+                { id: 'study', label: 'Révisions', icon: 'ph-book-open' },
+                { id: 'arabic', label: 'Arabe', icon: 'ph-translate' },
+                { id: 'goals', label: 'Objectifs', icon: 'ph-target' },
+                { id: 'expenses', label: 'Dépenses', icon: 'ph-wallet' },
+                { id: 'recap', label: 'Récap', icon: 'ph-chart-line-up' },
+                { id: 'history', label: 'Historique', icon: 'ph-clock-counter-clockwise' }
+            ];
+
+            coreTabs.forEach(t => {
+                const active = state.activeTab === t.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => switchTab(t.id);
+                btn.className = `flex flex-col items-center justify-center min-w-[60px] px-2 py-1.5 rounded-xl text-[10px] font-medium transition shrink-0 ${
+                    active ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25' : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                }`;
+                btn.innerHTML = `<i class="ph ${t.icon} text-lg mb-0.5"></i><span>${t.label}</span>`;
+                container.appendChild(btn);
+            });
+
+            (state.customTabs || []).forEach(ct => {
+                const active = state.activeTab === ct.id;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => switchTab(ct.id);
+                btn.className = `flex flex-col items-center justify-center min-w-[60px] px-2 py-1.5 rounded-xl text-[10px] font-medium transition shrink-0 ${
+                    active ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/25' : 'text-slate-400 hover:text-slate-200 border border-transparent'
+                }`;
+                btn.innerHTML = `<i class="ph ph-folder text-lg mb-0.5"></i><span class="truncate max-w-[64px]">${escapeHtml(ct.name)}</span>`;
+                container.appendChild(btn);
+            });
+
+            const addBtn = document.createElement('button');
+            addBtn.type = 'button';
+            addBtn.onclick = createCustomTab;
+            addBtn.className = 'flex flex-col items-center justify-center min-w-[60px] px-2 py-1.5 rounded-xl text-[10px] font-medium text-goldSoft-400 hover:bg-goldSoft-500/10 border border-dashed border-goldSoft-500/30 transition shrink-0';
+            addBtn.innerHTML = `<i class="ph ph-plus text-lg mb-0.5"></i><span>Onglet</span>`;
+            container.appendChild(addBtn);
+        }
+
+        function switchTab(tabId) {
+            state.activeTab = tabId;
+            saveState();
+
+            ['prayers', 'daily', 'study', 'arabic', 'goals', 'expenses', 'recap', 'history', 'custom'].forEach(p => {
+                document.getElementById(`panel-${p}`).classList.add('hidden');
+            });
+
+            const isCore = ['prayers', 'daily', 'study', 'arabic', 'goals', 'expenses', 'recap', 'history'].includes(tabId);
+            if (isCore) {
+                activeCustomTabId = null;
+                document.getElementById(`panel-${tabId}`).classList.remove('hidden');
+                if (tabId === 'prayers') renderPrayers();
+                if (tabId === 'daily') renderDaily();
+                if (tabId === 'study') renderStudy();
+                if (tabId === 'arabic') renderArabic();
+                if (tabId === 'goals') renderGoals();
+                if (tabId === 'expenses') renderExpenses();
+                if (tabId === 'recap') renderRecap();
+                if (tabId === 'history') renderHistory();
+            } else {
+                activeCustomTabId = tabId;
+                document.getElementById('panel-custom').classList.remove('hidden');
+                renderCustomTab();
+            }
+            renderNav();
+        }
+
+        // --- PRIÈRES ---
+        function renderPrayers() {
+            ensureTodayRecords();
+            const today = getTodayKey();
+            const rec = state.prayersHistory[today];
+            const isFriday = new Date().getDay() === 5;
+
+            const list = document.getElementById('prayers-list');
+            list.innerHTML = '';
+
+            const fridayNote = document.getElementById('friday-note');
+            if (isFriday) fridayNote.classList.remove('hidden');
+            else fridayNote.classList.add('hidden');
+
+            const items = [
+                { key: 'Fajr', label: 'Fajr', sub: "L'aube" },
+                { key: 'Dhuhr', label: 'Dhuhr', sub: 'Midi' },
+                ...(isFriday ? [{ key: 'Jumua', label: "Jumu'a", sub: 'Prière du vendredi (remplace Dhuhr)' }] : []),
+                { key: 'Asr', label: 'Asr', sub: "L'après-midi" },
+                { key: 'Maghrib', label: 'Maghrib', sub: 'Coucher du soleil' },
+                { key: 'Isha', label: 'Isha', sub: 'La nuit' }
+            ];
+
+            items.forEach(p => {
+                const checked = !!rec[p.key];
+                const isReplaced = p.key === 'Dhuhr' && isFriday && rec.Jumua;
+                const row = document.createElement('button');
+                row.type = 'button';
+                row.onclick = () => togglePrayer(p.key);
+                row.className = `w-full flex items-center justify-between px-4 py-3.5 rounded-xl border transition text-left ${
+                    checked
+                        ? 'bg-emerald-500/10 border-emerald-500/40 text-emerald-200'
+                        : isReplaced
+                        ? 'bg-night-950/30 border-slate-800/60 text-slate-500 opacity-60'
+                        : 'bg-night-950/60 border-slate-800 text-slate-200 hover:border-slate-700'
+                }`;
+                row.innerHTML = `
+                    <div>
+                        <p class="text-sm font-medium ${p.key === 'Jumua' ? 'text-goldSoft-400' : ''}">${p.label}</p>
+                        <p class="text-[11px] text-slate-400">${isReplaced ? "Remplacée par Jumu'a" : p.sub}</p>
+                    </div>
+                    <span class="w-6 h-6 rounded-lg flex items-center justify-center border shrink-0 transition ${
+                        checked ? 'bg-emerald-500 border-emerald-400 text-night-950' : 'border-slate-600'
+                    }">
+                        ${checked ? '<i class="ph-bold ph-check text-xs"></i>' : ''}
+                    </span>
+                `;
+                list.appendChild(row);
+            });
+
+            const count = countPrayersForDay(rec);
+            document.getElementById('prayers-counter-badge').textContent = `${count}/5`;
+            document.getElementById('prayers-progress-bar').style.width = `${(count / 5) * 100}%`;
+        }
+
+        function togglePrayer(key) {
+            ensureTodayRecords();
+            const rec = state.prayersHistory[getTodayKey()];
+            rec[key] = !rec[key];
+            if (key === 'Jumua' && rec.Jumua) rec.Dhuhr = false;
+            if (key === 'Dhuhr' && rec.Dhuhr) rec.Jumua = false;
+            saveState();
+            renderPrayers();
+        }
+
+        // --- QUOTIDIEN ---
+        function renderDaily() {
+            ensureTodayRecords();
+            const log = state.dailyLogs[getTodayKey()];
+
+            const top3List = document.getElementById('daily-top3-list');
+            top3List.innerHTML = '';
+            const items = log.top3 || [];
+            const doneCount = items.filter(i => i.done).length;
+            document.getElementById('daily-top3-badge').textContent = `${doneCount}/${items.length || 3}`;
+
+            const full = items.length >= 3;
+            const top3Input = document.getElementById('new-top3-input');
+            top3Input.disabled = full;
+            top3Input.placeholder = full ? 'Top 3 complet' : 'Ex: Relire un chapitre, sortir 15 min...';
+            document.querySelector('#add-top3-form button').disabled = full;
+
+            if (items.length === 0) {
+                top3List.innerHTML = `<p class="text-xs text-slate-500 text-center py-4 border border-dashed border-slate-800 rounded-xl">Choisis jusqu'à 3 petites priorités pour aujourd'hui.</p>`;
+            } else {
+                items.forEach(item => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl bg-night-950/60 border border-slate-800';
+                    row.innerHTML = `
+                        <button type="button" onclick="toggleTop3Item('${item.id}')" class="flex items-center gap-3 flex-1 text-left">
+                            <span class="w-5 h-5 rounded-md flex items-center justify-center border shrink-0 transition ${
+                                item.done ? 'bg-emerald-500 border-emerald-400 text-night-950' : 'border-slate-600'
+                            }">
+                                ${item.done ? '<i class="ph-bold ph-check text-[11px]"></i>' : ''}
+                            </span>
+                            <span class="text-sm ${item.done ? 'line-through text-slate-500' : 'text-slate-200'}">${escapeHtml(item.text)}</span>
+                        </button>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="editTop3Item('${item.id}')" class="text-slate-500 hover:text-emerald-400 p-1 transition"><i class="ph ph-pencil-simple"></i></button>
+                            <button type="button" onclick="deleteTop3Item('${item.id}')" class="text-slate-500 hover:text-rose-400 p-1 transition"><i class="ph ph-trash"></i></button>
+                        </div>
+                    `;
+                    top3List.appendChild(row);
+                });
+            }
+
+            const sleepVal = Number(log.sleepHours) || 0;
+            document.getElementById('daily-sleep-hours-val').textContent = `${sleepVal}h`;
+            document.getElementById('daily-sleep-slider').value = sleepVal;
+
+            const bmBtn = document.getElementById('daily-before-midnight-btn');
+            if (log.beforeMidnight) {
+                bmBtn.className = 'w-full py-2.5 px-3 rounded-xl border text-xs font-medium bg-indigo-500/20 border-indigo-500/40 text-indigo-200 transition flex items-center justify-center gap-2';
+                bmBtn.innerHTML = '<i class="ph-bold ph-check"></i> Couché avant minuit';
+            } else {
+                bmBtn.className = 'w-full py-2.5 px-3 rounded-xl border text-xs font-medium bg-night-950 border-slate-700 text-slate-400 hover:text-slate-200 transition flex items-center justify-center gap-2';
+                bmBtn.innerHTML = '<i class="ph ph-clock"></i> Couché avant minuit ?';
+            }
+
+            const water = Number(log.water) || 0;
+            document.getElementById('daily-water-badge').textContent = `${water}/6 verres`;
+            const glassesEl = document.getElementById('daily-water-glasses');
+            glassesEl.innerHTML = '';
+            for (let i = 1; i <= 6; i++) {
+                const filled = i <= water;
+                const gBtn = document.createElement('button');
+                gBtn.type = 'button';
+                gBtn.onclick = () => setDailyWater(i === water ? i - 1 : i);
+                gBtn.className = `h-10 rounded-xl border flex items-center justify-center transition ${
+                    filled ? 'bg-sky-500/20 border-sky-400/50 text-sky-300' : 'bg-night-950 border-slate-800 text-slate-600 hover:border-slate-700'
+                }`;
+                gBtn.innerHTML = `<i class="${filled ? 'ph-fill' : 'ph'} ph-drop text-base"></i>`;
+                glassesEl.appendChild(gBtn);
+            }
+
+            const handBtn = document.getElementById('daily-hand-btn');
+            if (log.handball) {
+                handBtn.textContent = '✓ Séance faite';
+                handBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition shrink-0';
+            } else {
+                handBtn.textContent = 'Pas de séance';
+                handBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-medium bg-night-950 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition shrink-0';
+            }
+            document.getElementById('daily-goals-val').textContent = Number(log.goalsScored) || 0;
+            const journal = document.getElementById('daily-journal-input');
+            journal.value = log.journal || '';
+            journal.dataset.day = getTodayKey();
+        }
+
+        document.getElementById('add-top3-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            ensureTodayRecords();
+            const input = document.getElementById('new-top3-input');
+            const text = input.value.trim();
+            if (!text) return;
+            const log = state.dailyLogs[getTodayKey()];
+            if (!log.top3) log.top3 = [];
+            if (log.top3.length >= 3) return;
+            log.top3.push({ id: 't3_' + Date.now(), text, done: false });
+            input.value = '';
+            saveState();
+            renderDaily();
+        });
+
+        function toggleTop3Item(id) {
+            ensureTodayRecords();
+            const item = (state.dailyLogs[getTodayKey()].top3 || []).find(i => i.id === id);
+            if (!item) return;
+            item.done = !item.done;
+            saveState();
+            renderDaily();
+        }
+        function editTop3Item(id) {
+            ensureTodayRecords();
+            const item = (state.dailyLogs[getTodayKey()].top3 || []).find(i => i.id === id);
+            if (!item) return;
+            const val = prompt('Modifier cette tâche :', item.text);
+            if (!val || !val.trim()) return;
+            item.text = val.trim();
+            saveState();
+            renderDaily();
+        }
+        function deleteTop3Item(id) {
+            if (!confirm('Supprimer cette tâche ?')) return;
+            ensureTodayRecords();
+            const log = state.dailyLogs[getTodayKey()];
+            log.top3 = (log.top3 || []).filter(i => i.id !== id);
+            saveState();
+            renderDaily();
+        }
+        function updateDailySleepHours(val) {
+            ensureTodayRecords();
+            state.dailyLogs[getTodayKey()].sleepHours = Number(val);
+            document.getElementById('daily-sleep-hours-val').textContent = `${val}h`;
+            saveState();
+        }
+        function toggleBeforeMidnight() {
+            ensureTodayRecords();
+            const log = state.dailyLogs[getTodayKey()];
+            log.beforeMidnight = !log.beforeMidnight;
+            saveState();
+            renderDaily();
+        }
+        function setDailyWater(count) {
+            ensureTodayRecords();
+            state.dailyLogs[getTodayKey()].water = Math.max(0, Math.min(6, count));
+            saveState();
+            renderDaily();
+        }
+        function toggleDailyHandball() {
+            ensureTodayRecords();
+            const log = state.dailyLogs[getTodayKey()];
+            log.handball = !log.handball;
+            saveState();
+            renderDaily();
+        }
+        function adjustDailyGoals(delta) {
+            ensureTodayRecords();
+            const log = state.dailyLogs[getTodayKey()];
+            log.goalsScored = Math.max(0, (Number(log.goalsScored) || 0) + delta);
+            saveState();
+            renderDaily();
+        }
+        function saveDailyJournal(val) {
+            const day = document.getElementById('daily-journal-input').dataset.day;
+            if (!state.dailyLogs[day]) return;
+            state.dailyLogs[day].journal = val;
+            saveState();
+        }
+
+        // --- MINUTEUR PETIT PAS ---
+        function updateTimerDisplay() {
+            const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+            const s = String(timerSeconds % 60).padStart(2, '0');
+            document.getElementById('timer-display').textContent = `${m}:${s}`;
+        }
+        function setTimerPreset(mins) {
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+            timerInitialSeconds = mins * 60;
+            timerSeconds = timerInitialSeconds;
+            document.getElementById('timer-toggle-btn').textContent = 'Démarrer';
+            updateTimerDisplay();
+        }
+        function toggleTimer() {
+            const btn = document.getElementById('timer-toggle-btn');
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.textContent = 'Reprendre';
+                return;
+            }
+            if (timerSeconds <= 0) timerSeconds = timerInitialSeconds;
+            try { audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)(); audioCtx.resume(); } catch (e) {}
+            timerEndsAt = Date.now() + timerSeconds * 1000;
+            btn.textContent = 'Pause';
+            updateTimerDisplay();
+            timerInterval = setInterval(() => {
+                timerSeconds = Math.max(0, Math.ceil((timerEndsAt - Date.now()) / 1000));
+                updateTimerDisplay();
+                if (timerSeconds > 0) return;
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.textContent = 'Terminé !';
+                if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+                try {
+                    const osc = audioCtx.createOscillator();
+                    osc.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.6);
+                } catch (e) {}
+            }, 250);
+        }
+        function resetTimer() {
+            if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+            timerSeconds = timerInitialSeconds;
+            document.getElementById('timer-toggle-btn').textContent = 'Démarrer';
+            updateTimerDisplay();
+        }
+
+        // --- RÉVISIONS ---
+        function renderStudy() {
+            document.getElementById('passed-subjects-text').textContent = state.passedSubjectsText || 'Aucune';
+            const list = document.getElementById('subjects-list');
+            list.innerHTML = '';
+
+            if (!state.subjects || state.subjects.length === 0) {
+                document.getElementById('study-avg-badge').textContent = '0%';
+                list.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Aucune matière ajoutée.</p>`;
+                return;
+            }
+
+            let sum = 0;
+            state.subjects.forEach(s => {
+                sum += Number(s.progress) || 0;
+                const card = document.createElement('div');
+                card.className = 'bg-night-950/60 border border-slate-800 rounded-xl p-4 space-y-3';
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex-1">
+                            <p class="text-sm font-medium text-slate-100">${escapeHtml(s.name)}</p>
+                            <p data-pct class="text-xs font-semibold text-emerald-400 mt-0.5">${s.progress}%</p>
+                        </div>
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button type="button" onclick="editSubject('${s.id}')" class="text-slate-500 hover:text-emerald-400 p-1 transition"><i class="ph ph-pencil-simple"></i></button>
+                            <button type="button" onclick="deleteSubject('${s.id}')" class="text-slate-500 hover:text-rose-400 p-1 transition"><i class="ph ph-trash"></i></button>
+                        </div>
+                    </div>
+                    <input type="range" min="0" max="100" value="${s.progress}" class="w-full" oninput="updateSubjectProgress('${s.id}', this)">
+                    <input type="text" value="${escapeHtml(s.notes || '')}" oninput="updateSubjectNotes('${s.id}', this.value)" placeholder="Note rapide (chapitre, rappel...)" class="w-full rounded-lg bg-night-900 border border-slate-800 px-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition">
+                `;
+                list.appendChild(card);
+            });
+
+            document.getElementById('study-avg-badge').textContent = `${Math.round(sum / state.subjects.length)}%`;
+        }
+
+        function updateSubjectProgress(id, input) {
+            const s = state.subjects.find(x => x.id === id);
+            if (!s) return;
+            s.progress = Number(input.value);
+            input.parentElement.querySelector('[data-pct]').textContent = `${s.progress}%`;
+            const sum = state.subjects.reduce((a, x) => a + (Number(x.progress) || 0), 0);
+            document.getElementById('study-avg-badge').textContent = `${Math.round(sum / state.subjects.length)}%`;
+            saveState();
+        }
+        function updateSubjectNotes(id, val) {
+            const s = state.subjects.find(x => x.id === id);
+            if (!s) return;
+            s.notes = val;
+            saveState();
+        }
+        function editSubject(id) {
+            const s = state.subjects.find(x => x.id === id);
+            if (!s) return;
+            const name = prompt('Modifier le nom de la matière :', s.name);
+            if (!name || !name.trim()) return;
+            s.name = name.trim();
+            saveState();
+            renderStudy();
+        }
+        function deleteSubject(id) {
+            if (!confirm('Supprimer cette matière, avec sa progression et sa note ?')) return;
+            state.subjects = state.subjects.filter(x => x.id !== id);
+            saveState();
+            renderStudy();
+        }
+        function editPassedSubjects() {
+            const val = prompt('Matières déjà passées :', state.passedSubjectsText || '');
+            if (val === null) return;
+            state.passedSubjectsText = val.trim();
+            saveState();
+            renderStudy();
+        }
+        document.getElementById('add-subject-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('new-subject-input');
+            const name = input.value.trim();
+            if (!name) return;
+            state.subjects.push({ id: 'sub_' + Date.now(), name, progress: 0, notes: '' });
+            input.value = '';
+            saveState();
+            renderStudy();
+        });
+
+        // --- ARABE ---
+        function renderArabic() {
+            ensureTodayRecords();
+            const ar = state.arabic;
+            document.getElementById('arabic-level-text').textContent = ar.level || 'Débutant';
+            document.getElementById('arabic-progress-val').textContent = `${ar.progress || 0}%`;
+            document.getElementById('arabic-progress-slider').value = ar.progress || 0;
+            document.getElementById('arabic-lessons-val').textContent = ar.lessons || 0;
+            document.getElementById('arabic-minutes-val').textContent = ar.minutes || 0;
+            document.getElementById('arabic-notes-input').value = ar.notes || '';
+
+            const today = getTodayKey();
+            const doneToday = !!ar.history[today];
+            const btn = document.getElementById('arabic-today-btn');
+            if (doneToday) {
+                btn.textContent = "✓ Fait aujourd'hui";
+                btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition shrink-0';
+            } else {
+                btn.textContent = 'À faire';
+                btn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-night-900 text-slate-300 border border-slate-700 hover:border-emerald-500/50 transition shrink-0';
+            }
+
+            const { keys } = getPeriodDateKeys('week');
+            const weekDays = keys.filter(k => !!ar.history[k]).length;
+            document.getElementById('arabic-week-count').textContent = `${weekDays}/${keys.length} jours`;
+        }
+        function toggleArabicToday() {
+            ensureTodayRecords();
+            const today = getTodayKey();
+            state.arabic.history[today] = !state.arabic.history[today];
+            saveState();
+            renderArabic();
+        }
+        function editArabicLevel() {
+            const val = prompt('Ton niveau actuel en arabe :', state.arabic.level || 'Débutant');
+            if (!val || !val.trim()) return;
+            state.arabic.level = val.trim();
+            saveState();
+            renderArabic();
+        }
+        function updateArabicProgress(val) {
+            state.arabic.progress = Number(val);
+            document.getElementById('arabic-progress-val').textContent = `${val}%`;
+            saveState();
+        }
+        function adjustArabicLessons(delta) {
+            state.arabic.lessons = Math.max(0, (Number(state.arabic.lessons) || 0) + delta);
+            saveState();
+            renderArabic();
+        }
+        function adjustArabicMinutes(delta) {
+            state.arabic.minutes = Math.max(0, (Number(state.arabic.minutes) || 0) + delta);
+            saveState();
+            renderArabic();
+        }
+        function saveArabicNotes(val) {
+            state.arabic.notes = val;
+            saveState();
+        }
+
+        // --- OBJECTIFS ---
+        function setGoalHorizon(h) {
+            state.goalHorizon = h;
+            saveState();
+            renderGoals();
+        }
+        function renderGoals() {
+            ['short', 'medium', 'long'].forEach(h => {
+                const btn = document.getElementById(`horizon-btn-${h}`);
+                btn.className = `py-2 rounded-lg text-xs font-medium transition ${
+                    state.goalHorizon === h ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                }`;
+            });
+
+            const list = document.getElementById('goals-list');
+            list.innerHTML = '';
+            const items = (state.goals && state.goals[state.goalHorizon]) || [];
+
+            if (items.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-500 text-center py-6 border border-dashed border-slate-800 rounded-xl">Aucun objectif dans cette catégorie pour le moment.</p>`;
+                return;
+            }
+
+            items.forEach(g => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl bg-night-950/60 border border-slate-800';
+                row.innerHTML = `
+                    <button type="button" onclick="toggleGoal('${g.id}')" class="flex items-center gap-3 flex-1 text-left">
+                        <span class="w-5 h-5 rounded-md flex items-center justify-center border shrink-0 transition ${
+                            g.done ? 'bg-emerald-500 border-emerald-400 text-night-950' : 'border-slate-600'
+                        }">
+                            ${g.done ? '<i class="ph-bold ph-check text-[11px]"></i>' : ''}
+                        </span>
+                        <span class="text-sm ${g.done ? 'line-through text-slate-500' : 'text-slate-200'}">${escapeHtml(g.text)}</span>
+                    </button>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="editGoal('${g.id}')" class="text-slate-500 hover:text-emerald-400 p-1 transition"><i class="ph ph-pencil-simple"></i></button>
+                        <button type="button" onclick="deleteGoal('${g.id}')" class="text-slate-500 hover:text-rose-400 p-1 transition"><i class="ph ph-trash"></i></button>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+        document.getElementById('add-goal-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('new-goal-input');
+            const text = input.value.trim();
+            if (!text) return;
+            if (!state.goals[state.goalHorizon]) state.goals[state.goalHorizon] = [];
+            state.goals[state.goalHorizon].push({ id: 'g_' + Date.now(), text, done: false });
+            input.value = '';
+            saveState();
+            renderGoals();
+        });
+        function toggleGoal(id) {
+            const g = (state.goals[state.goalHorizon] || []).find(x => x.id === id);
+            if (!g) return;
+            g.done = !g.done;
+            saveState();
+            renderGoals();
+        }
+        function editGoal(id) {
+            const g = (state.goals[state.goalHorizon] || []).find(x => x.id === id);
+            if (!g) return;
+            const val = prompt('Modifier cet objectif :', g.text);
+            if (!val || !val.trim()) return;
+            g.text = val.trim();
+            saveState();
+            renderGoals();
+        }
+        function deleteGoal(id) {
+            if (!confirm('Supprimer cet objectif ?')) return;
+            state.goals[state.goalHorizon] = (state.goals[state.goalHorizon] || []).filter(x => x.id !== id);
+            saveState();
+            renderGoals();
+        }
+
+        // --- DÉPENSES ---
+        function setExpensesPeriod(p) {
+            state.expensesPeriod = p;
+            saveState();
+            renderExpenses();
+        }
+        function renderExpenses() {
+            const period = state.expensesPeriod || 'week';
+            const { keys, label } = getPeriodDateKeys(period);
+            document.getElementById('expenses-period-label').textContent = label;
+
+            document.getElementById('exp-period-week').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${period === 'week' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'}`;
+            document.getElementById('exp-period-month').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${period === 'month' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'}`;
+
+            const filtered = (state.expenses || []).filter(e => keys.includes(e.date));
+            const total = filtered.reduce((acc, e) => acc + (Number(e.amount) || 0), 0);
+            document.getElementById('expenses-total-val').textContent = `${total.toFixed(2)} €`;
+
+            const monthly = Number(state.monthlyBudget) || 0;
+            if (period === 'week') {
+                document.getElementById('expenses-budget-label').textContent = 'Repère hebdo';
+                document.getElementById('expenses-budget-val').textContent = monthly > 0 ? `${(monthly / 4).toFixed(0)} €` : 'Non défini';
+            } else {
+                document.getElementById('expenses-budget-label').textContent = 'Budget mensuel';
+                document.getElementById('expenses-budget-val').textContent = monthly > 0 ? `${monthly.toFixed(0)} €` : 'Non défini';
+            }
+
+            const list = document.getElementById('expenses-list');
+            list.innerHTML = '';
+            if (filtered.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Aucune dépense sur cette période.</p>`;
+                return;
+            }
+
+            filtered.slice().reverse().forEach(exp => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-night-950/60 border border-slate-800';
+                row.innerHTML = `
+                    <div class="flex-1 min-w-0">
+                        <p class="text-sm text-slate-200 truncate">${escapeHtml(exp.label)}</p>
+                        <p class="text-[11px] text-slate-500">${escapeHtml(exp.category)} · ${exp.date.slice(5).split('-').reverse().join('/')}</p>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <span class="text-sm font-semibold text-slate-100">${Number(exp.amount).toFixed(2)} €</span>
+                        <button type="button" onclick="editExpense('${exp.id}')" class="text-slate-500 hover:text-emerald-400 p-1"><i class="ph ph-pencil-simple"></i></button>
+                        <button type="button" onclick="deleteExpense('${exp.id}')" class="text-slate-500 hover:text-rose-400 p-1"><i class="ph ph-trash"></i></button>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+        document.getElementById('add-expense-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const labelEl = document.getElementById('exp-label-input');
+            const amountEl = document.getElementById('exp-amount-input');
+            const catEl = document.getElementById('exp-cat-input');
+            const label = labelEl.value.trim();
+            const amount = parseAmount(amountEl.value);
+            if (!label) return;
+            if (amount === null) return alert(AMOUNT_HELP);
+            state.expenses.push({ id: 'exp_' + Date.now(), label, amount, category: catEl.value, date: getTodayKey() });
+            labelEl.value = '';
+            amountEl.value = '';
+            saveState();
+            renderExpenses();
+        });
+        function editExpense(id) {
+            const exp = state.expenses.find(x => x.id === id);
+            if (!exp) return;
+            const newLabel = prompt('Modifier le libellé :', exp.label);
+            if (newLabel === null || !newLabel.trim()) return;
+            const newAmount = prompt('Modifier le montant (€) :', exp.amount);
+            if (newAmount === null) return;
+            const amount = parseAmount(newAmount);
+            if (amount === null) return alert(AMOUNT_HELP);
+            exp.label = newLabel.trim();
+            exp.amount = amount;
+            saveState();
+            renderExpenses();
+        }
+        function deleteExpense(id) {
+            if (!confirm('Supprimer cette dépense ?')) return;
+            state.expenses = state.expenses.filter(x => x.id !== id);
+            saveState();
+            renderExpenses();
+        }
+        function editMonthlyBudget() {
+            const val = prompt('Budget mensuel (€) :', state.monthlyBudget || '');
+            if (val === null) return;
+            const num = val.trim() ? parseAmount(val) : 0;
+            if (num === null) return alert(AMOUNT_HELP);
+            state.monthlyBudget = num;
+            saveState();
+            renderExpenses();
+        }
+
+        // --- RÉCAP & COURBES ---
+        function setRecapPeriod(p) {
+            state.recapPeriod = p;
+            saveState();
+            renderRecap();
+        }
+        function setTrendDays(days) {
+            state.trendDays = days;
+            saveState();
+            renderRecapTrends();
+        }
+        function buildSvgCurve({ title, unit, maxVal, color, fillColor, points }) {
+            const w = 320, h = 84, padX = 10, padY = 10;
+            const n = points.length;
+            const innerW = w - padX * 2;
+            const innerH = h - padY * 2;
+            const stepX = n > 1 ? innerW / (n - 1) : 0;
+
+            const coords = points.map((p, i) => {
+                const x = padX + i * stepX;
+                const y = padY + innerH - (Math.min(maxVal, Math.max(0, p.val)) / maxVal) * innerH;
+                return { x, y, val: p.val, label: p.label };
+            });
+
+            const linePath = coords.map((c, i) => `${i === 0 ? 'M' : 'L'} ${c.x.toFixed(1)} ${c.y.toFixed(1)}`).join(' ');
+            const areaPath = `${linePath} L ${coords[coords.length - 1].x.toFixed(1)} ${(h - padY).toFixed(1)} L ${coords[0].x.toFixed(1)} ${(h - padY).toFixed(1)} Z`;
+
+            const avg = points.reduce((a, b) => a + b.val, 0) / (n || 1);
+            const firstLabel = points[0]?.label || '';
+            const lastLabel = points[points.length - 1]?.label || '';
+
+            const circles = coords.map(c =>
+                `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="2.2" fill="${color}" />`
+            ).join('');
+
+            return `
+                <div class="bg-night-950/60 border border-slate-800 rounded-xl p-3 space-y-1.5">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-medium text-slate-200">${escapeHtml(title)}</span>
+                        <span class="text-[11px] font-semibold" style="color:${color}">Moy. ${avg.toFixed(unit === 'h' ? 1 : 1)} ${unit}</span>
+                    </div>
+                    <svg viewBox="0 0 ${w} ${h}" class="w-full h-20 overflow-visible" preserveAspectRatio="none">
+                        <line x1="${padX}" y1="${padY}" x2="${w - padX}" y2="${padY}" stroke="#1e293b" stroke-dasharray="3 3" stroke-width="1" />
+                        <line x1="${padX}" y1="${h - padY}" x2="${w - padX}" y2="${h - padY}" stroke="#1e293b" stroke-width="1" />
+                        <path d="${areaPath}" fill="${fillColor}" />
+                        <path d="${linePath}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+                        ${circles}
+                    </svg>
+                    <div class="flex justify-between text-[10px] text-slate-500">
+                        <span>${firstLabel}</span>
+                        <span>${lastLabel}</span>
+                    </div>
+                </div>
+            `;
+        }
+        function renderRecapTrends() {
+            const days = state.trendDays || 14;
+            document.getElementById('trend-range-14').className = `px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${days === 14 ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'}`;
+            document.getElementById('trend-range-28').className = `px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${days === 28 ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'}`;
+
+            const dateItems = getLastNDaysKeys(days);
+            const sleepPoints = dateItems.map(({ key, label }) => ({
+                label, val: Number((state.dailyLogs[key] || {}).sleepHours) || 0
+            }));
+            const waterPoints = dateItems.map(({ key, label }) => ({
+                label, val: Number((state.dailyLogs[key] || {}).water) || 0
+            }));
+            const prayerPoints = dateItems.map(({ key, label }) => ({
+                label, val: countPrayersForDay(state.prayersHistory[key])
+            }));
+
+            document.getElementById('recap-trends-container').innerHTML =
+                buildSvgCurve({ title: 'Sommeil', unit: 'h', maxVal: 12, color: '#818cf8', fillColor: 'rgba(129, 140, 248, 0.14)', points: sleepPoints }) +
+                buildSvgCurve({ title: 'Hydratation', unit: 'verre(s)', maxVal: 6, color: '#38bdf8', fillColor: 'rgba(56, 189, 248, 0.14)', points: waterPoints }) +
+                buildSvgCurve({ title: 'Prières', unit: '/5', maxVal: 5, color: '#10b981', fillColor: 'rgba(16, 185, 129, 0.14)', points: prayerPoints });
+        }
+        function renderRecap() {
+            ensureTodayRecords();
+            const period = state.recapPeriod || 'week';
+            const { keys, label } = getPeriodDateKeys(period);
+            document.getElementById('recap-period-label').textContent = label;
+
+            document.getElementById('recap-period-week').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${period === 'week' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'}`;
+            document.getElementById('recap-period-month').className = `px-3 py-1.5 rounded-lg text-xs font-medium transition ${period === 'month' ? 'bg-emerald-600 text-white' : 'text-slate-400 hover:text-slate-200'}`;
+
+            // Prières
+            let totalPrayers = 0;
+            keys.forEach(k => { totalPrayers += countPrayersForDay(state.prayersHistory[k]); });
+            document.getElementById('recap-prayers-val').textContent = `${totalPrayers}/${keys.length * 5}`;
+
+            // Révisions
+            const subs = state.subjects || [];
+            const avgStudy = subs.length ? Math.round(subs.reduce((a, b) => a + (Number(b.progress) || 0), 0) / subs.length) : 0;
+            document.getElementById('recap-study-val').textContent = `${avgStudy}%`;
+
+            // Objectifs (court terme uniquement)
+            const shortGoals = (state.goals && state.goals.short) || [];
+            const doneShort = shortGoals.filter(g => g.done).length;
+            document.getElementById('recap-goals-val').textContent = `${doneShort}/${shortGoals.length}`;
+
+            // Dépenses
+            const totalExp = (state.expenses || []).filter(e => keys.includes(e.date)).reduce((a, b) => a + (Number(b.amount) || 0), 0);
+            document.getElementById('recap-expenses-val').textContent = `${totalExp.toFixed(2)} €`;
+
+            // Lumière du jour
+            const sunDays = keys.filter(k => !!state.sunlightHistory[k]).length;
+            document.getElementById('recap-sunlight-count').textContent = `${sunDays}/${keys.length} jour(s) sur la période`;
+            const today = getTodayKey();
+            const sunBtn = document.getElementById('recap-sunlight-btn');
+            if (state.sunlightHistory[today]) {
+                sunBtn.textContent = '✓ Sorti(e)';
+                sunBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-500/30 transition shrink-0';
+            } else {
+                sunBtn.textContent = 'Pas encore';
+                sunBtn.className = 'px-3.5 py-2 rounded-xl text-xs font-medium bg-night-900 text-slate-300 border border-slate-700 hover:border-amber-500/50 transition shrink-0';
+            }
+
+            // Humeur
+            const mood = state.moodHistory[today];
+            ['bas', 'moyen', 'bon'].forEach(m => {
+                const btn = document.getElementById(`mood-btn-${m}`);
+                const active = mood === m;
+                btn.className = `py-2.5 rounded-xl border text-xs font-medium transition ${
+                    active ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'bg-night-950 border-slate-800 text-slate-400 hover:text-slate-200'
+                }`;
+            });
+
+            // Victoire du jour
+            const win = document.getElementById('daily-win-input');
+            win.value = state.dailyWins[today] || '';
+            win.dataset.day = today;
+
+            // Courbes
+            renderRecapTrends();
+        }
+        function toggleSunlightToday() {
+            const today = getTodayKey();
+            state.sunlightHistory[today] = !state.sunlightHistory[today];
+            saveState();
+            renderRecap();
+        }
+        function setTodayMood(m) {
+            state.moodHistory[getTodayKey()] = m;
+            saveState();
+            renderRecap();
+        }
+        function saveDailyWin(val) {
+            state.dailyWins[document.getElementById('daily-win-input').dataset.day] = val;
+            saveState();
+        }
+
+        // --- ONGLETS PERSONNALISÉS ---
+        function createCustomTab() {
+            const name = prompt('Nom du nouvel onglet (ex: Lectures, Projets...) :');
+            if (!name || !name.trim()) return;
+            const id = 'ct_' + Date.now();
+            state.customTabs.push({ id, name: name.trim(), items: [], notes: '' });
+            saveState();
+            switchTab(id);
+        }
+        function renderCustomTab() {
+            const ct = state.customTabs.find(t => t.id === activeCustomTabId);
+            if (!ct) return switchTab('prayers');
+            document.getElementById('custom-tab-title').textContent = ct.name;
+            document.getElementById('custom-tab-notes').value = ct.notes || '';
+
+            const list = document.getElementById('custom-items-list');
+            list.innerHTML = '';
+            if (!ct.items || ct.items.length === 0) {
+                list.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Ajoute ton premier élément ci-dessus.</p>`;
+                return;
+            }
+            ct.items.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 px-3.5 py-3 rounded-xl bg-night-950/60 border border-slate-800';
+                row.innerHTML = `
+                    <button type="button" onclick="toggleCustomItem('${item.id}')" class="flex items-center gap-3 flex-1 text-left">
+                        <span class="w-5 h-5 rounded-md flex items-center justify-center border shrink-0 transition ${
+                            item.done ? 'bg-emerald-500 border-emerald-400 text-night-950' : 'border-slate-600'
+                        }">
+                            ${item.done ? '<i class="ph-bold ph-check text-[11px]"></i>' : ''}
+                        </span>
+                        <span class="text-sm ${item.done ? 'line-through text-slate-500' : 'text-slate-200'}">${escapeHtml(item.text)}</span>
+                    </button>
+                    <div class="flex items-center gap-1 shrink-0">
+                        <button type="button" onclick="editCustomItem('${item.id}')" class="text-slate-500 hover:text-emerald-400 p-1 transition"><i class="ph ph-pencil-simple"></i></button>
+                        <button type="button" onclick="deleteCustomItem('${item.id}')" class="text-slate-500 hover:text-rose-400 p-1 transition"><i class="ph ph-trash"></i></button>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+        document.getElementById('add-custom-item-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const ct = state.customTabs.find(t => t.id === activeCustomTabId);
+            if (!ct) return;
+            const input = document.getElementById('new-custom-item-input');
+            const text = input.value.trim();
+            if (!text) return;
+            ct.items.push({ id: 'ci_' + Date.now(), text, done: false });
+            input.value = '';
+            saveState();
+            renderCustomTab();
+        });
+        function toggleCustomItem(id) {
+            const ct = state.customTabs.find(t => t.id === activeCustomTabId);
+            const item = ct && ct.items.find(i => i.id === id);
+            if (!item) return;
+            item.done = !item.done;
+            saveState();
+            renderCustomTab();
+        }
+        function editCustomItem(id) {
+            const ct = state.customTabs.find(t => t.id === activeCustomTabId);
+            const item = ct && ct.items.find(i => i.id === id);
+            if (!item) return;
+            const val = prompt('Modifier cet élément :', item.text);
+            if (!val || !val.trim()) return;
+            item.text = val.trim();
+            saveState();
+            renderCustomTab();
+        }
+        function deleteCustomItem(id) {
+            if (!confirm('Supprimer cet élément ?')) return;
+            const ct = state.customTabs.find(t => t.id === activeCustomTabId);
+            if (!ct) return;
+            ct.items = ct.items.filter(i => i.id !== id);
+            saveState();
+            renderCustomTab();
+        }
+        function saveCustomTabNotes(val) {
+            const ct = state.customTabs.find(t => t.id === activeCustomTabId);
+            if (!ct) return;
+            ct.notes = val;
+            saveState();
+        }
+        function renameActiveCustomTab() {
+            const ct = state.customTabs.find(t => t.id === activeCustomTabId);
+            if (!ct) return;
+            const val = prompt("Nouveau nom de l'onglet :", ct.name);
+            if (!val || !val.trim()) return;
+            ct.name = val.trim();
+            saveState();
+            renderCustomTab();
+            renderNav();
+        }
+        function deleteActiveCustomTab() {
+            const ct = state.customTabs.find(t => t.id === activeCustomTabId);
+            if (!ct) return;
+            if (!confirm(`Supprimer l'onglet « ${ct.name} » avec ses éléments et ses notes ?`)) return;
+            state.customTabs = state.customTabs.filter(t => t.id !== activeCustomTabId);
+            saveState();
+            switchTab('prayers');
+        }
+
+        // --- HISTORIQUE ---
+        let historyLimit = 30;
+        function dayLines(k) {
+            const lines = [];
+            const rec = state.prayersHistory[k];
+            const prayed = rec ? ['Fajr', 'Dhuhr', 'Jumua', 'Asr', 'Maghrib', 'Isha'].filter(p => rec[p]) : [];
+            if (prayed.length) lines.push(['Prières', `${countPrayersForDay(rec)}/5 (${prayed.join(', ').replace('Jumua', "Jumu'a")})`]);
+            const log = state.dailyLogs[k] || {};
+            if (log.top3 && log.top3.length) lines.push(['Top 3', log.top3.map(i => `${i.done ? '✓' : '○'} ${i.text}`).join('\n')]);
+            if (log.sleepHours || log.beforeMidnight) lines.push(['Sommeil', [log.sleepHours ? `${log.sleepHours}h` : '', log.beforeMidnight ? 'couché avant minuit' : ''].filter(Boolean).join(', ')]);
+            if (log.water) lines.push(['Eau', `${log.water}/6 verres`]);
+            if (log.handball || log.goalsScored) lines.push(['Handball', [log.handball ? 'séance faite' : '', log.goalsScored ? `buts : ${log.goalsScored}` : ''].filter(Boolean).join(', ')]);
+            if (log.journal) lines.push(['Journal', log.journal]);
+            const moods = { bas: 'Batterie basse', moyen: 'Moyen / OK', bon: 'Plutôt bien' };
+            if (moods[state.moodHistory[k]]) lines.push(['Énergie', moods[state.moodHistory[k]]]);
+            if (state.sunlightHistory[k]) lines.push(['Sortie', 'oui']);
+            if (state.arabic.history && state.arabic.history[k]) lines.push(['Arabe', 'séance faite']);
+            if (state.dailyWins[k]) lines.push(['Victoire', state.dailyWins[k]]);
+            const spent = state.expenses.filter(e => e.date === k);
+            if (spent.length) lines.push(['Dépenses', spent.map(e => `${e.label} : ${Number(e.amount).toFixed(2)} €`).join('\n')]);
+            return lines;
+        }
+        let openDay = '';
+        const extraDays = new Set();
+        const FIELD = 'rounded-lg bg-night-900 border border-slate-700 px-2.5 py-2 text-sm text-slate-100 min-w-0';
+        function chip(on, label, action) {
+            return `<button type="button" aria-pressed="${!!on}" onclick="${action}" class="px-2.5 py-1.5 rounded-lg text-xs border ${on ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300' : 'border-slate-700 text-slate-400'}">${on ? '✓ ' : ''}${label}</button>`;
+        }
+        function group(name, content) {
+            return `<div class="mt-3"><p class="text-[11px] text-slate-500 mb-1">${name}</p><div class="flex flex-wrap items-center gap-1.5">${content}</div></div>`;
+        }
+        function dayEditor(k, y, m, d) {
+            const rec = state.prayersHistory[k] || {};
+            const log = state.dailyLogs[k] || {};
+            const names = ['Fajr', 'Dhuhr', ...(new Date(y, m - 1, d).getDay() === 5 || rec.Jumua ? ['Jumua'] : []), 'Asr', 'Maghrib', 'Isha'];
+            const num = (field, label, max, step) => `<label class="text-xs text-slate-400">${label} <input type="number" inputmode="decimal" min="0" ${max ? `max="${max}"` : ''} step="${step}" value="${Number(log[field]) || 0}" oninput="setDayNumber('${k}', '${field}', this.value, ${max || 999})" class="${FIELD} w-20"></label>`;
+            const tasks = log.top3 || [];
+            const slots = Array.from({ length: Math.max(3, tasks.length) }, (_, i) => {
+                const t = tasks[i] || {};
+                return `<div data-task="${t.id || 't3_' + k + '_' + i}" class="flex items-center gap-2 w-full"><input type="checkbox" aria-label="Fait" ${t.done ? 'checked' : ''} onchange="setDayTasks('${k}', this)"><input type="text" aria-label="Tâche ${i + 1}" value="${escapeHtml(t.text)}" oninput="setDayTasks('${k}', this)" class="${FIELD} flex-1"></div>`;
+            }).join('');
+            const spent = state.expenses.filter(e => e.date === k).map(e => `<div class="flex items-center justify-between gap-2 w-full text-xs text-slate-300"><span class="truncate">${escapeHtml(e.label)} : ${Number(e.amount).toFixed(2)} €</span><span><button type="button" aria-label="Modifier" onclick="editExpense('${e.id}'); renderHistory()" class="p-1.5">✎</button><button type="button" aria-label="Supprimer" onclick="deleteExpense('${e.id}'); renderHistory()" class="p-1.5">🗑</button></span></div>`).join('');
+            const cats = [...document.getElementById('exp-cat-input').options].map(o => `<option>${escapeHtml(o.value)}</option>`).join('');
+            const mood = state.moodHistory[k];
+            return group('Prières', names.map(p => chip(rec[p], p === 'Jumua' ? "Jumu'a" : p, `togglePastPrayer('${k}', '${p}')`)).join(''))
+                + group('Top 3', slots)
+                + group('Sommeil et eau', num('sleepHours', 'Heures', 24, 0.5) + num('water', 'Verres', 6, 1) + chip(log.beforeMidnight, 'Couché avant minuit', `toggleDayLog('${k}', 'beforeMidnight')`))
+                + group('Handball', chip(log.handball, 'Séance faite', `toggleDayLog('${k}', 'handball')`) + num('goalsScored', 'Buts', 0, 1))
+                + group('Journal', `<textarea rows="3" aria-label="Journal" oninput="setDayText('${k}', 'journal', this.value)" class="${FIELD} w-full">${escapeHtml(log.journal)}</textarea>`)
+                + group('Énergie', [['bas', 'Batterie basse'], ['moyen', 'Moyen / OK'], ['bon', 'Plutôt bien']].map(([v, l]) => chip(mood === v, l, `setDayMood('${k}', '${v}')`)).join(''))
+                + group('Aussi', chip(state.sunlightHistory[k], 'Sortie', `toggleDayFlag('${k}', 'sun')`) + chip(state.arabic.history[k], "Séance d'arabe", `toggleDayFlag('${k}', 'arabic')`))
+                + group('Victoire', `<input type="text" aria-label="Victoire" value="${escapeHtml(state.dailyWins[k])}" oninput="setDayText('${k}', 'win', this.value)" class="${FIELD} w-full">`)
+                + group('Dépenses', spent + `<input type="text" placeholder="Libellé" aria-label="Libellé" class="${FIELD} flex-1"><input type="text" inputmode="decimal" placeholder="€" aria-label="Montant" class="${FIELD} w-20"><select aria-label="Catégorie" class="${FIELD}">${cats}</select><button type="button" onclick="addDayExpense('${k}', this)" class="px-3 py-2 rounded-lg text-xs bg-emerald-600 text-white">Ajouter</button>`);
+        }
+        function dayLog(k) {
+            extraDays.add(k);
+            openDay = k;
+            return state.dailyLogs[k] || (state.dailyLogs[k] = { top3: [], sleepHours: 0, beforeMidnight: false, water: 0, handball: false, goalsScored: 0, journal: '' });
+        }
+        function commit(redraw) { saveState(); if (redraw) renderHistory(); }
+        function togglePastPrayer(k, p) {
+            dayLog(k);
+            const rec = state.prayersHistory[k] || (state.prayersHistory[k] = {});
+            rec[p] = !rec[p];
+            if (p === 'Jumua' && rec[p]) rec.Dhuhr = false;
+            if (p === 'Dhuhr' && rec[p]) rec.Jumua = false;
+            commit(true);
+        }
+        function toggleDayLog(k, field) { const log = dayLog(k); log[field] = !log[field]; commit(true); }
+        function toggleDayFlag(k, type) {
+            dayLog(k);
+            const map = type === 'sun' ? state.sunlightHistory : state.arabic.history;
+            map[k] = !map[k];
+            commit(true);
+        }
+        function setDayMood(k, v) {
+            dayLog(k);
+            if (state.moodHistory[k] === v) delete state.moodHistory[k]; else state.moodHistory[k] = v;
+            commit(true);
+        }
+        function setDayNumber(k, field, value, max) { dayLog(k)[field] = Math.min(max, Math.max(0, Number(value) || 0)); commit(); }
+        function setDayText(k, field, value) {
+            const log = dayLog(k);
+            if (field === 'journal') log.journal = value; else state.dailyWins[k] = value;
+            commit();
+        }
+        function setDayTasks(k, el) {
+            const rows = [...el.closest('details').querySelectorAll('[data-task]')];
+            dayLog(k).top3 = rows.map(r => ({ id: r.dataset.task, done: r.children[0].checked, text: r.children[1].value })).filter(t => t.text.trim());
+            commit();
+        }
+        function addDayExpense(k, btn) {
+            const [label, amountEl, cat] = [...btn.parentElement.querySelectorAll(':scope > input, :scope > select')];
+            const amount = parseAmount(amountEl.value);
+            if (!label.value.trim()) return alert('Ajoute un libellé.');
+            if (amount === null) return alert(AMOUNT_HELP);
+            dayLog(k);
+            state.expenses.push({ id: 'exp_' + Date.now(), label: label.value.trim(), amount, category: cat.value, date: k });
+            commit(true);
+        }
+        function openPastDay(input) {
+            const k = input.value;
+            if (!k) return;
+            if (k >= getTodayKey()) return alert("Choisis un jour passé. Aujourd'hui se modifie dans les autres onglets.");
+            dayLog(k);
+            historyLimit = 100000;
+            renderHistory();
+            const el = document.querySelector(`#history-list [data-day="${k}"]`);
+            if (el) el.scrollIntoView({ block: 'start' });
+        }
+        function renderHistory() {
+            const today = getTodayKey();
+            const keys = new Set([state.prayersHistory, state.dailyLogs, state.moodHistory, state.sunlightHistory, state.dailyWins, state.arabic.history || {}].flatMap(o => Object.keys(o)));
+            state.expenses.forEach(e => keys.add(e.date));
+            const y1 = new Date();
+            y1.setDate(y1.getDate() - 1);
+            const yesterday = getDateKey(y1);
+            extraDays.add(yesterday);
+            extraDays.forEach(k => keys.add(k));
+            const days = [...keys].filter(k => k < today).sort().reverse().map(k => [k, dayLines(k)]).filter(d => d[1].length || extraDays.has(d[0]));
+            document.getElementById('history-list').innerHTML = days.slice(0, historyLimit).map(([k]) => {
+                const [y, m, d] = k.split('-').map(Number);
+                const title = new Date(y, m - 1, d).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                return `<details data-day="${k}" ${k === openDay ? 'open' : ''} ontoggle="if (this.open) openDay = this.dataset.day" class="rounded-xl bg-night-950/60 border border-slate-800 px-3.5 py-3"><summary class="text-sm text-slate-200 cursor-pointer">${escapeHtml(title)}</summary>${dayEditor(k, y, m, d)}</details>`;
+            }).join('') || '<p class="text-xs text-slate-500 text-center py-4">Les jours passés apparaîtront ici.</p>';
+            document.getElementById('history-more').classList.toggle('hidden', days.length <= historyLimit);
+            const last = readKey(BACKUP_DATE_KEY);
+            document.getElementById('backup-status').textContent = last ? `Dernier export : ${new Date(last).toLocaleDateString('fr-FR')}` : 'Aucun export pour le moment.';
+            document.getElementById('undo-import-btn').classList.toggle('hidden', !readKey(UNDO_KEY));
+        }
+
+        // --- SAUVEGARDE ---
+        const BACKUP_DATE_KEY = 'serenite_last_export';
+        const UNDO_KEY = STORAGE_KEY + '_avant_import';
+        function readKey(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+        async function exportData() {
+            const now = new Date();
+            const name = `serenite-${getDateKey(now)}.json`;
+            const json = JSON.stringify({ app: 'serenite', exportedAt: now.toISOString(), state }, null, 2);
+            const file = new File([json], name, { type: 'application/json' });
+            if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+                try { await navigator.share({ files: [file] }); } catch (e) { return; }
+            } else {
+                const a = document.createElement('a');
+                a.href = URL.createObjectURL(file);
+                a.download = name;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+            }
+            try { localStorage.setItem(BACKUP_DATE_KEY, now.toISOString()); } catch (e) {}
+            renderHistory();
+        }
+        function isValidState(s) {
+            const obj = v => !!v && typeof v === 'object' && !Array.isArray(v);
+            if (!obj(s)) return false;
+            const sameType = Object.keys(defaultState).every(k => !(k in s) || (Array.isArray(defaultState[k]) ? Array.isArray(s[k]) : obj(defaultState[k]) ? obj(s[k]) : typeof s[k] === typeof defaultState[k]));
+            const safe = (v, k) => {
+                if (k === 'id') return /^[\w-]+$/.test(v);
+                if (k === 'date') return /^\d{4}-\d{2}-\d{2}$/.test(v);
+                if (['progress', 'lessons', 'minutes'].includes(k)) return typeof v === 'number';
+                if (v === null) return false;
+                return typeof v !== 'object' || Object.entries(v).every(([key, val]) => safe(val, key));
+            };
+            return sameType && safe(s, '');
+        }
+        async function importData(input) {
+            const file = input.files[0];
+            input.value = '';
+            if (!file) return;
+            try {
+                const data = JSON.parse(await file.text());
+                if (data.app !== 'serenite' || !isValidState(data.state)) throw new Error('format');
+                if (!confirm(`Remplacer les données actuelles par la sauvegarde du ${new Date(data.exportedAt).toLocaleDateString('fr-FR')} ?`)) return;
+                localStorage.setItem(UNDO_KEY, JSON.stringify(state));
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(data.state));
+                location.reload();
+            } catch (e) {
+                alert("Import impossible : ce fichier n'est pas une sauvegarde Sérénité valide, ou le stockage est plein. Tes données n'ont pas changé.");
+            }
+        }
+        function undoImport() {
+            const previous = readKey(UNDO_KEY);
+            if (!previous || !confirm("Revenir aux données d'avant le dernier import ? Les saisies faites depuis seront perdues.")) return;
+            localStorage.setItem(STORAGE_KEY, previous);
+            localStorage.removeItem(UNDO_KEY);
+            location.reload();
+        }
+
+        // --- CHANGEMENT DE JOUR ---
+        let shownDay = getTodayKey();
+        function refreshIfNewDay(force) {
+            if (getTodayKey() === shownDay) return false;
+            const el = document.activeElement;
+            if (!force && el && (['daily-journal-input', 'daily-win-input'].includes(el.id) || (el.closest('#history-list') && el.matches('input, textarea')))) return false;
+            shownDay = getTodayKey();
+            renderHeaderDate();
+            ensureTodayRecords();
+            switchTab(state.activeTab);
+            return true;
+        }
+        setInterval(refreshIfNewDay, 20000);
+        document.addEventListener('visibilitychange', () => refreshIfNewDay());
+        window.addEventListener('focus', () => refreshIfNewDay());
+        document.addEventListener('click', e => {
+            if (e.target.closest('button') && refreshIfNewDay(true)) { e.preventDefault(); e.stopPropagation(); }
+        }, true);
+
+        // --- ACCESSIBILITÉ ---
+        const BUTTON_LABELS = { 'ph-trash': 'Supprimer', 'ph-pencil-simple': 'Modifier', 'ph-plus': 'Ajouter', 'ph-drop': "Verre d'eau" };
+        function labelButtons() {
+            document.querySelectorAll('button:not([aria-label])').forEach(b => {
+                if (b.textContent.trim().length > 1) return;
+                const icon = b.querySelector('i');
+                const key = icon && Object.keys(BUTTON_LABELS).find(c => icon.classList.contains(c));
+                if (key) b.setAttribute('aria-label', BUTTON_LABELS[key]);
+            });
+        }
+        new MutationObserver(labelButtons).observe(document.body, { childList: true, subtree: true });
+        labelButtons();
+
+        // --- SERVICE WORKER HORS LIGNE (vrai fichier sw.js requis sur iOS/Safari) ---
+        if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+            navigator.serviceWorker.register('./sw.js').catch(() => {});
+        }
+
+        // --- INITIALISATION ---
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHeaderDate();
+            ensureTodayRecords();
+            updateTimerDisplay();
+            switchTab(state.activeTab || 'prayers');
+        });
+    </script>
+</body>
+</html>
